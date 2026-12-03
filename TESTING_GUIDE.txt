@@ -1,0 +1,83 @@
+WEEK 14 - MOBILE APPLICATION TESTING GUIDE
+===========================================
+
+1. ANDROID VS iOS
+Android: Test in Chrome on an Android phone. Check supported OS versions,
+touch targets, keyboard behavior, scrolling and layout.
+iOS: Test in Safari on an iPhone. Check safe-area spacing, keyboard behavior,
+form inputs, scrolling and layout.
+Compare the same test flow on both platforms.
+This project is a mobile web app, not a native Android/iOS app.
+
+2. APP TYPES
+Native: built for a specific OS.
+Web: accessed through a browser.
+Hybrid: web technologies packaged inside a native application.
+This project is a responsive web application.
+
+3. INSTALL / UNINSTALL
+Open the project URL in a mobile browser. Optionally choose Add to Home Screen
+to create a shortcut, launch it, then remove the shortcut. Clear browser site
+data to test a fresh browser session. This is not native APK/IPA installation.
+
+4. FUNCTIONAL TESTING
+- Valid login: 9876543210 / 123456.
+- Invalid password and invalid phone.
+- Empty and malformed inputs.
+- Valid money transfer.
+- Zero, negative, non-numeric and over-balance transfer amounts.
+- Refresh transaction history.
+- Logout and verify login screen returns.
+
+5. UI TESTING
+Check labels, alignment, font readability, button visibility, error messages,
+scrolling, touch targets and absence of horizontal scrolling.
+
+6. DEVICE / RESOLUTION / ORIENTATION
+Suggested viewports:
+320x568, 360x800, 390x844, 412x915 and a tablet viewport if available.
+Test portrait and landscape on login and dashboard. Confirm all fields and
+buttons remain visible and usable.
+
+7. NETWORK TESTING
+- Normal Wi-Fi: login and transfer should work.
+- Slow network: observe response time and user feedback.
+- Offline: enable Airplane Mode or disable Wi-Fi; try login/refresh.
+- Reconnect and retry.
+Record observed results. The demo does not implement offline transaction queues.
+
+8. INTERRUPTION TESTING
+While using the app, switch to another app and return, lock/unlock the phone,
+rotate the screen, refresh the browser tab, and if possible receive a call or
+notification. Record crashes, state loss or unexpected behavior.
+
+9. BATTERY TESTING
+Record battery percentage before a fixed 10-15 minute test. Keep device,
+brightness, network and steps consistent. Record percentage after the test.
+Repeat and compare with an idle baseline. Do not declare a battery defect from
+one short observation.
+
+10. USABILITY TESTING
+Check whether a first-time user can find login, understand validation messages,
+complete a transfer, read the balance, refresh transactions and recover from
+errors. Check button reachability and readable text.
+
+11. BUG REPORT TEMPLATE
+Bug ID:
+Title:
+Device / OS:
+Browser:
+Build or URL:
+Preconditions:
+Steps to reproduce:
+Expected result:
+Actual result:
+Severity:
+Priority:
+Screenshot / evidence:
+Status:
+
+12. EXECUTION RULE
+Record actual results while testing. Mark Pass only if observed behavior matches
+the expected result. Mark Fail when it does not. Mark Blocked when it cannot
+be performed. Do not invent test execution results.

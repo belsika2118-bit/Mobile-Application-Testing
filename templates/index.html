@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b70">
+<title>SmartBank Mobile App</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-container">
+<header><div class="brand-mark">SB</div><h1>SmartBank</h1><p>Mobile Banking Application</p></header>
+<main>
+<section id="loginSection" class="card">
+<h2>Welcome Back!</h2><p class="muted">Login to your demo account</p>
+<label for="phone">Phone number</label>
+<input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit phone number">
+<label for="password">Password</label>
+<input id="password" type="password" placeholder="Password">
+<button type="button" onclick="login()">Login</button>
+<p id="loginMessage" role="status" aria-live="polite"></p>
+<p class="demo-hint">Demo: 9876543210 / 123456</p>
+</section>
+<section id="dashboard" hidden>
+<div class="card welcome"><p class="muted-light">Your account</p><h2>Hello, <span id="username"></span></h2><p>Welcome to SmartBank</p></div>
+<div class="card balance-card"><p>Available Balance</p><h2>₹ <span id="balance">25000.00</span></h2><small>Demo balance only</small></div>
+<div class="card"><h2>Money Transfer</h2>
+<label for="receiver">Receiver name or account</label><input id="receiver" type="text" maxlength="80" placeholder="Enter receiver">
+<label for="amount">Amount (INR)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount">
+<button type="button" onclick="transferMoney()">Transfer Money</button><p id="transferMessage" role="status" aria-live="polite"></p>
+</div>
+<div class="card"><div class="section-heading"><h2>Transaction History</h2><button class="secondary-button" type="button" onclick="loadTransactions()">Refresh</button></div><div id="transactionList" aria-live="polite"></div></div>
+<button class="logout-button" type="button" onclick="logout()">Logout</button>
+</section>
+</main>
+<footer>SmartBank practice project · Not a real banking service</footer>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
